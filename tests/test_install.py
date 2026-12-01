@@ -130,18 +130,27 @@ source "$ZDOTDIR/.zshrc"
                            env={**self.env, "PATH": str(self.bin), "EXPECTED": command,
                                 "EXPECTED_PROMPT": expected_prompt})
 
-    def test_linux_rgb_prompt(self):
+    def test_rgb_prompts(self):
         self.cli("--config-only")
-        script = """OSTYPE=linux-gnu
+        script = """OSTYPE=$1
 source "$HOME/.zshrc"
 print -Pn -- "$PROMPT"
 """
-        for term, colorterm in (("xterm", ""), ("xterm-ghostty", ""), ("xterm-256color", "truecolor")):
-            with self.subTest(term=term):
-                rendered = subprocess.check_output([shutil.which("zsh"), "-dfc", script],
-                                                   env={**self.env, "TERM": term, **({"COLORTERM": colorterm} if colorterm else {})})
-                self.assertIn(b"\x1b[38;2;255;48;48m", rendered)
-                self.assertIn(b"\x1b[38;2;255;175;135m", rendered)
+        palettes = {
+            "linux-gnu": (b"255;48;48", b"255;175;135"),
+            "darwin": (b"195;160;255", b"97;216;231"),
+        }
+        for system, (host, directory) in palettes.items():
+            for term, colorterm in (("xterm", ""), ("xterm-ghostty", ""), ("xterm-256color", "truecolor")):
+                with self.subTest(system=system, term=term):
+                    env = {**self.env, "TERM": term}
+                    if colorterm:
+                        env["COLORTERM"] = colorterm
+                    rendered = subprocess.check_output(
+                        [shutil.which("zsh"), "-dfc", script, "zsh", system], env=env
+                    )
+                    self.assertIn(b"\x1b[38;2;" + host + b"m", rendered)
+                    self.assertIn(b"\x1b[38;2;" + directory + b"m", rendered)
 
     def test_minimal_shell(self):
         self.cli("--config-only")

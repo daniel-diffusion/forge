@@ -21,17 +21,19 @@ if (( $+commands[zoxide] && ! $+functions[__zoxide_z] )); then
   eval "$(zoxide init zsh)"
 fi
 
-if [[ $OSTYPE == linux* ]]; then
-  # Container PTYs can identify a modern terminal simply as xterm.
-  if [[ $TERM == xterm || $TERM == *ghostty* || ${COLORTERM:l} == (truecolor|24bit) ]]; then
-    PROMPT='%F{#ff3030}%m%f %B%F{#ffaf87}%1~%b%f %F{green}$%f '
-  else
-    PROMPT='%F{196}%m%f %B%F{216}%1~%b%f %F{green}$%f '
-  fi
-elif [[ $OSTYPE == darwin* ]]; then
-  PROMPT='%F{183}%m%f %F{cyan}%B%1~%b%f %F{green}$%f '
+# Some modern terminal sessions advertise only plain xterm.
+if [[ $TERM == xterm || $TERM == *ghostty* || ${COLORTERM:l} == (truecolor|24bit) ]]; then
+  case $OSTYPE in
+    linux*)  PROMPT='%F{#ff3030}%m%f %B%F{#ffaf87}%1~%b%f %F{green}$%f ' ;;
+    darwin*) PROMPT='%F{#c3a0ff}%m%f %B%F{#61d8e7}%1~%b%f %F{green}$%f ' ;;
+    *)       PROMPT='%F{cyan}%B%1~%b%f %F{green}$%f ' ;;
+  esac
 else
-  PROMPT='%F{cyan}%B%1~%b%f %F{green}$%f '
+  case $OSTYPE in
+    linux*)  PROMPT='%F{196}%m%f %B%F{216}%1~%b%f %F{green}$%f ' ;;
+    darwin*) PROMPT='%F{183}%m%f %F{cyan}%B%1~%b%f %F{green}$%f ' ;;
+    *)       PROMPT='%F{cyan}%B%1~%b%f %F{green}$%f ' ;;
+  esac
 fi
 
 # Last word goes to this machine.
