@@ -22,7 +22,7 @@ if (( $+commands[zoxide] && ! $+functions[__zoxide_z] )); then
 fi
 
 if [[ $OSTYPE == linux* ]]; then
-  PROMPT='%F{red}%B%1~%b%f %F{green}$%f '
+  PROMPT='%F{210}%m%f %F{red}%B%1~%b%f %F{green}$%f '
 elif [[ $OSTYPE == darwin* ]]; then
   PROMPT='%F{183}%m%f %F{cyan}%B%1~%b%f %F{green}$%f '
 else

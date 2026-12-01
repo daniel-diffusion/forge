@@ -114,7 +114,7 @@ class InstallTests(unittest.TestCase):
         if sys.platform == "darwin":
             expected_prompt = "%F{183}%m%f %F{cyan}%B%1~%b%f %F{green}$%f "
         else:
-            expected_prompt = "%F{red}%B%1~%b%f %F{green}$%f "
+            expected_prompt = "%F{210}%m%f %F{red}%B%1~%b%f %F{green}$%f "
         for command in ("batcat", "bat"):
             self.stub(command, "exit 0")
             script = """
