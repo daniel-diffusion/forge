@@ -1,6 +1,6 @@
 # forge
 
-Take your zsh setup to a new Mac or Ubuntu 24.04 machine. On macOS, Forge shows your short hostname in violet and the current directory in bold cyan. On Linux, it shows your short hostname in coral and the directory in bold red. Both prompts end with a green dollar sign. It also sets up your three aliases and zoxide navigation. The default install fits a headless VM. Desktop apps are opt-in.
+Take your zsh setup to a new Mac or Ubuntu 24.04 machine. On macOS, Forge shows your short hostname in violet and the current directory in bold cyan. On Linux, it shows your short hostname in red and the directory in bold peach. Both prompts end with a green dollar sign. It also sets up your three aliases and zoxide navigation. The default install fits a headless VM. Desktop apps are opt-in.
 
 ## First install
 
