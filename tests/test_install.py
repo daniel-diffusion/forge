@@ -111,7 +111,10 @@ class InstallTests(unittest.TestCase):
         self.stub("eza", "exit 0")
         self.stub("zoxide", "echo '__zoxide_z() { :; }; export FORGE_TEST_ZOXIDE=loaded'")
         self.stub("batcat", "exit 0")
-        color = "red" if sys.platform.startswith("linux") else "cyan"
+        if sys.platform == "darwin":
+            expected_prompt = "%F{183}%m%f %F{cyan}%B%1~%b%f %F{green}$%f "
+        else:
+            expected_prompt = "%F{red}%B%1~%b%f %F{green}$%f "
         for command in ("batcat", "bat"):
             self.stub(command, "exit 0")
             script = """
@@ -125,7 +128,7 @@ source "$ZDOTDIR/.zshrc"
 """
             subprocess.run([zsh, "-dfc", script], check=True,
                            env={**self.env, "PATH": str(self.bin), "EXPECTED": command,
-                                "EXPECTED_PROMPT": f"%F{{{color}}}%B%1~%b%f %F{{green}}$%f "})
+                                "EXPECTED_PROMPT": expected_prompt})
 
     def test_minimal_shell(self):
         self.cli("--config-only")
