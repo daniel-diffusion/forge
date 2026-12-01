@@ -29,7 +29,7 @@ Already have the tools? Use `./install.sh --config-only --dry-run` to preview ju
 | --- | --- | --- | --- |
 | `core` (always included) | zsh, Git, eza, bat, fzf, ripgrep, zoxide, GitHub CLI, Neovim | Homebrew | APT |
 | `developer` | uv, Node.js 24, Azure CLI, PowerShell, FFmpeg, Claude Code | Homebrew | Homebrew |
-| `desktop` | Ghostty, Claude desktop, UTM, ZoomIt | Homebrew casks | macOS only |
+| `desktop` | Ghostty, Claude desktop, UTM | Homebrew casks | macOS only |
 
 ```sh
 ./install.sh --profile developer --dry-run
@@ -37,7 +37,7 @@ Already have the tools? Use `./install.sh --config-only --dry-run` to preview ju
 ./install.sh --profile developer --profile desktop --dry-run
 ```
 
-On Ubuntu, the optional developer profile requires Homebrew on PATH in both the installing shell and subsequent zsh sessions. Follow Homebrew’s shell setup steps for your installation. Forge locates the versioned Node binary through the active Homebrew prefix. ZoomIt uses Microsoft’s tap on macOS. [Homebrew on Linux](https://docs.brew.sh/Homebrew-on-Linux) · [Node.js 24 formula](https://formulae.brew.sh/formula/node@24) · [Microsoft’s ZoomIt installation](https://github.com/microsoft/Zoomit-Mac#install)
+On Ubuntu, the optional developer profile requires Homebrew on PATH in both the installing shell and subsequent zsh sessions. Follow Homebrew’s shell setup steps for your installation. Forge locates the versioned Node binary through the active Homebrew prefix. [Homebrew on Linux](https://docs.brew.sh/Homebrew-on-Linux) · [Node.js 24 formula](https://formulae.brew.sh/formula/node@24)
 
 The [package lists](packages/) are the source of truth. The separately audited `cask` formula (an Emacs development tool) was outside the requested profiles. Ghostty and Neovim use their existing or default settings. The audit supplied no custom settings for either application.
 

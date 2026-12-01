@@ -1,5 +1,3 @@
-tap "microsoft/sysinternalstap"
 cask "ghostty"
 cask "claude"
 cask "utm"
-cask "microsoft/sysinternalstap/zoomit"
