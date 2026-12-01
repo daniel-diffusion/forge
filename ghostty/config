@@ -1,0 +1,28 @@
+# Typography
+font-family = JetBrains Mono
+font-style = Regular
+font-size = 14
+font-thicken = false
+
+# Colours
+background = #11151B
+foreground = #A9B1BC
+background-opacity = 1.0
+selection-background = #343D49
+selection-foreground = #FFFFFF
+
+# Cursor
+cursor-style = block
+cursor-style-blink = false
+cursor-color = #A9B1BC
+cursor-text = #11151B
+cursor-opacity = 1.0
+
+# Window
+window-padding-x = 12
+window-padding-y = 10
+window-padding-balance = true
+
+# Shell integration
+shell-integration = detect
+shell-integration-features = no-cursor

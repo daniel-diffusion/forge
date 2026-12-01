@@ -1,6 +1,0 @@
-brew "uv"
-brew "node@24"
-brew "azure-cli"
-brew "powershell"
-brew "ffmpeg"
-cask "claude-code"
