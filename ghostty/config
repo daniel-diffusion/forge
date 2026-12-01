@@ -1,3 +1,6 @@
+# Base theme
+theme = GitHub Dark
+
 # Typography
 font-family = JetBrains Mono
 font-style = Regular
