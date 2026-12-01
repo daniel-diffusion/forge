@@ -1,7 +1,7 @@
 .DS_Store
 __pycache__/
 *.pyc
-.olympus-backups/
+.forge-backups/
 .zshrc.local
 .env
 .env.*

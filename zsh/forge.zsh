@@ -1,9 +1,9 @@
 # Keep user-installed commands first, even if this file is sourced twice.
 typeset -U path
 if (( $+commands[brew] )); then
-  _olympus_prefix=${HOMEBREW_PREFIX:-$(brew --prefix)}
-  [[ -d "$_olympus_prefix/opt/node@24/bin" ]] && path=("$_olympus_prefix/opt/node@24/bin" $path)
-  unset _olympus_prefix
+  _forge_prefix=${HOMEBREW_PREFIX:-$(brew --prefix)}
+  [[ -d "$_forge_prefix/opt/node@24/bin" ]] && path=("$_forge_prefix/opt/node@24/bin" $path)
+  unset _forge_prefix
 fi
 path=("$HOME/.local/bin" $path)
 export PATH

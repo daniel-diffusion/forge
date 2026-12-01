@@ -1,4 +1,4 @@
-"""Install the reviewed Olympus shell block and selected package profiles."""
+"""Install the reviewed Forge shell block and selected package profiles."""
 import argparse
 import fcntl
 import os
@@ -12,8 +12,8 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-START = b"# >>> olympus >>>"
-END = b"# <<< olympus <<<"
+START = b"# >>> forge >>>"
+END = b"# <<< forge <<<"
 
 
 def detect_os(kernel, release=Path("/etc/os-release")):
@@ -29,7 +29,7 @@ def detect_os(kernel, release=Path("/etc/os-release")):
 
 
 def merge_block(old):
-    block = START + b"\n" + (ROOT / "zsh/olympus.zsh").read_bytes().rstrip(b"\n") + b"\n" + END + b"\n"
+    block = START + b"\n" + (ROOT / "zsh/forge.zsh").read_bytes().rstrip(b"\n") + b"\n" + END + b"\n"
     lines = old.splitlines(keepends=True)
     markers = [(i, line.rstrip(b"\r\n")) for i, line in enumerate(lines)
                if line.strip() in (START, END)]
@@ -37,7 +37,7 @@ def merge_block(old):
         separator = b"\n" if old and not old.endswith(b"\n") else b""
         return old + separator + block
     if [marker for _, marker in markers] != [START, END]:
-        raise ValueError("Ambiguous Olympus markers in .zshrc. Review them and retry.")
+        raise ValueError("Ambiguous Forge markers in .zshrc. Review them and retry.")
     return b"".join(lines[:markers[0][0]]) + block + b"".join(lines[markers[1][0] + 1:])
 
 
@@ -66,8 +66,8 @@ def backup_file(folder, data):
 
 def write_config(target, old, mode, new):
     if old is not None:
-        backup_file(target.parent / ".olympus-backups", old)
-    fd, name = tempfile.mkstemp(dir=target.parent, prefix=".olympus-")
+        backup_file(target.parent / ".forge-backups", old)
+    fd, name = tempfile.mkstemp(dir=target.parent, prefix=".forge-")
     try:
         with os.fdopen(fd, "wb") as out:
             out.write(new)
@@ -153,12 +153,12 @@ def main():
             action = "Back up and update" if old is not None else "Create"
             print(f"{action} {target} (dry run).")
             if old is not None:
-                print(f"Backup directory: {directory / '.olympus-backups'}")
+                print(f"Backup directory: {directory / '.forge-backups'}")
         else:
             if snapshot(target) != (old, mode):
                 raise ValueError(f"{target} changed during installation. Review it and rerun.")
             write_config(target, old, mode, new)
-            print(f"Installed Olympus in {target}. Open a new zsh session.")
+            print(f"Installed Forge in {target}. Open a new zsh session.")
     finally:
         os.close(fd)
 
@@ -167,4 +167,4 @@ if __name__ == "__main__":
     try:
         main()
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
-        sys.exit(f"olympus: {error}")
+        sys.exit(f"forge: {error}")

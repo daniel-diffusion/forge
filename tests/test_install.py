@@ -16,7 +16,7 @@ import install
 
 class InstallTests(unittest.TestCase):
     def setUp(self):
-        temporary = tempfile.TemporaryDirectory(prefix="olympus test ")
+        temporary = tempfile.TemporaryDirectory(prefix="forge test ")
         self.addCleanup(temporary.cleanup)
         self.home = Path(temporary.name)
         self.rc = self.home / ".zshrc"
@@ -40,7 +40,7 @@ class InstallTests(unittest.TestCase):
         self.assertEqual(before, list(self.home.iterdir()))
         self.cli("--config-only")
         self.assertEqual(stat.S_IMODE(self.rc.stat().st_mode), 0o600)
-        self.assertFalse((self.home / ".olympus-backups").exists())
+        self.assertFalse((self.home / ".forge-backups").exists())
 
     def test_update_preserves_local_bytes_and_private_backup(self):
         original = b"# pre-existing tool block\nexport MACHINE_ONLY=1\n# \xff"
@@ -50,9 +50,9 @@ class InstallTests(unittest.TestCase):
         local.write_text("export LOCAL=1\n")
         self.cli("--config-only", "--dry-run")
         self.assertEqual(self.rc.read_bytes(), original)
-        self.assertFalse((self.home / ".olympus-backups").exists())
+        self.assertFalse((self.home / ".forge-backups").exists())
         self.cli("--config-only")
-        backups = self.home / ".olympus-backups"
+        backups = self.home / ".forge-backups"
         saved, = backups.iterdir()
         self.assertEqual(saved.read_bytes(), original)
         self.assertEqual(stat.S_IMODE(saved.stat().st_mode), 0o600)
@@ -87,7 +87,7 @@ class InstallTests(unittest.TestCase):
         self.assertEqual(other.read_text(), "# keep\n")
         self.rc.unlink()
         self.rc.touch()
-        (self.home / ".olympus-backups").symlink_to(self.bin, target_is_directory=True)
+        (self.home / ".forge-backups").symlink_to(self.bin, target_is_directory=True)
         self.assertNotEqual(self.cli("--config-only", check=False).returncode, 0)
         self.assertEqual(self.rc.read_bytes(), b"")
         self.assertEqual(list(self.bin.iterdir()), [])
@@ -97,7 +97,7 @@ class InstallTests(unittest.TestCase):
         with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
             list(pool.map(lambda _: self.cli("--config-only"), range(3)))
         self.assertEqual(self.rc.read_bytes().count(install.START), 1)
-        self.assertEqual(len(list((self.home / ".olympus-backups").iterdir())), 1)
+        self.assertEqual(len(list((self.home / ".forge-backups").iterdir())), 1)
 
     def test_native_zsh(self):
         zsh = shutil.which("zsh")
@@ -107,9 +107,9 @@ class InstallTests(unittest.TestCase):
         self.env["ZDOTDIR"] = str(directory)
         self.cli("--config-only")
         self.assertFalse(self.rc.exists())
-        (directory / ".zshrc.local").write_text("export OLYMPUS_TEST_LOCAL=loaded\n")
+        (directory / ".zshrc.local").write_text("export FORGE_TEST_LOCAL=loaded\n")
         self.stub("eza", "exit 0")
-        self.stub("zoxide", "echo '__zoxide_z() { :; }; export OLYMPUS_TEST_ZOXIDE=loaded'")
+        self.stub("zoxide", "echo '__zoxide_z() { :; }; export FORGE_TEST_ZOXIDE=loaded'")
         self.stub("batcat", "exit 0")
         for command in ("batcat", "bat"):
             self.stub(command, "exit 0")
@@ -119,7 +119,7 @@ source "$ZDOTDIR/.zshrc"
 [[ ${aliases[ls]} == 'eza --icons' && ${aliases[ll]} == 'eza -lah --icons' ]] || exit 1
 [[ ${aliases[bcat]} == "$EXPECTED --paging=never" ]] || exit 2
 [[ $PROMPT == '%F{cyan}%B%1~%b%f %F{green}$%f ' ]] || exit 3
-[[ $OLYMPUS_TEST_LOCAL == loaded && $OLYMPUS_TEST_ZOXIDE == loaded ]] || exit 4
+[[ $FORGE_TEST_LOCAL == loaded && $FORGE_TEST_ZOXIDE == loaded ]] || exit 4
 [[ $path[1] == "$HOME/.local/bin" && ${#path} == ${#${(u)path}} ]] || exit 5
 """
             subprocess.run([zsh, "-dfc", script], check=True,
