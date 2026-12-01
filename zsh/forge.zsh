@@ -22,7 +22,8 @@ if (( $+commands[zoxide] && ! $+functions[__zoxide_z] )); then
 fi
 
 if [[ $OSTYPE == linux* ]]; then
-  if [[ $TERM == *ghostty* || ${COLORTERM:l} == (truecolor|24bit) ]]; then
+  # Container PTYs can identify a modern terminal simply as xterm.
+  if [[ $TERM == xterm || $TERM == *ghostty* || ${COLORTERM:l} == (truecolor|24bit) ]]; then
     PROMPT='%F{#ff3030}%m%f %B%F{#ffaf87}%1~%b%f %F{green}$%f '
   else
     PROMPT='%F{196}%m%f %B%F{216}%1~%b%f %F{green}$%f '

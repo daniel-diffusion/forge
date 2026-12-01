@@ -136,10 +136,10 @@ source "$ZDOTDIR/.zshrc"
 source "$HOME/.zshrc"
 print -Pn -- "$PROMPT"
 """
-        for term, colorterm in (("xterm-ghostty", ""), ("xterm-256color", "truecolor")):
+        for term, colorterm in (("xterm", ""), ("xterm-ghostty", ""), ("xterm-256color", "truecolor")):
             with self.subTest(term=term):
                 rendered = subprocess.check_output([shutil.which("zsh"), "-dfc", script],
-                                                   env={**self.env, "TERM": term, "COLORTERM": colorterm})
+                                                   env={**self.env, "TERM": term, **({"COLORTERM": colorterm} if colorterm else {})})
                 self.assertIn(b"\x1b[38;2;255;48;48m", rendered)
                 self.assertIn(b"\x1b[38;2;255;175;135m", rendered)
 
