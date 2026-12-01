@@ -111,6 +111,7 @@ class InstallTests(unittest.TestCase):
         self.stub("eza", "exit 0")
         self.stub("zoxide", "echo '__zoxide_z() { :; }; export FORGE_TEST_ZOXIDE=loaded'")
         self.stub("batcat", "exit 0")
+        color = "red" if sys.platform.startswith("linux") else "cyan"
         for command in ("batcat", "bat"):
             self.stub(command, "exit 0")
             script = """
@@ -118,12 +119,13 @@ source "$ZDOTDIR/.zshrc"
 source "$ZDOTDIR/.zshrc"
 [[ ${aliases[ls]} == 'eza --icons' && ${aliases[ll]} == 'eza -lah --icons' ]] || exit 1
 [[ ${aliases[bcat]} == "$EXPECTED --paging=never" ]] || exit 2
-[[ $PROMPT == '%F{cyan}%B%1~%b%f %F{green}$%f ' ]] || exit 3
+[[ $PROMPT == "$EXPECTED_PROMPT" ]] || exit 3
 [[ $FORGE_TEST_LOCAL == loaded && $FORGE_TEST_ZOXIDE == loaded ]] || exit 4
 [[ $path[1] == "$HOME/.local/bin" && ${#path} == ${#${(u)path}} ]] || exit 5
 """
             subprocess.run([zsh, "-dfc", script], check=True,
-                           env={**self.env, "PATH": str(self.bin), "EXPECTED": command})
+                           env={**self.env, "PATH": str(self.bin), "EXPECTED": command,
+                                "EXPECTED_PROMPT": f"%F{{{color}}}%B%1~%b%f %F{{green}}$%f "})
 
     def test_minimal_shell(self):
         self.cli("--config-only")

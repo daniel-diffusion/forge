@@ -1,6 +1,6 @@
 # forge
 
-Take your zsh setup to a new Mac or Ubuntu 24.04 machine. Forge gives you the bold cyan directory and green dollar prompt, your three aliases, and zoxide navigation. The default install fits a headless VM. Desktop apps are opt-in.
+Take your zsh setup to a new Mac or Ubuntu 24.04 machine. Forge shows the directory in bold red on Linux and bold cyan on macOS, followed by a green dollar sign. It also sets up your three aliases and zoxide navigation. The default install fits a headless VM. Desktop apps are opt-in.
 
 ## First install
 
@@ -50,7 +50,7 @@ The [package lists](packages/) are the source of truth. The separately audited `
 | `bcat` | `bat --paging=never`, or `batcat --paging=never` on systems with that executable |
 | `z` | zoxide navigation when installed |
 
-The [portable zsh settings](zsh/forge.zsh) put `~/.local/bin` first, define aliases when their tools exist and set the prompt to `%F{cyan}%B%1~%b%f %F{green}$%f `. At home the directory displays as `~`. Elsewhere it shows the last directory component. To check a fresh session, run `alias ls ll bcat` and `print -r -- "$PROMPT"`.
+The [portable zsh settings](zsh/forge.zsh) put `~/.local/bin` first, define aliases when their tools exist and choose the prompt color for the system running zsh. At home the directory displays as `~`. Elsewhere it shows the last directory component. To check a fresh session, run `alias ls ll bcat` and `print -r -- "$PROMPT"`.
 
 Forge copies these settings into one marked section in `~/.zshrc`. The checkout can move afterward. This single-file merge uses Python’s standard library and works alongside an existing Agency-managed section. A separate dotfile manager is unnecessary. If chezmoi or another manager already owns a symlinked startup file, incorporate the portable settings into its source manually. The installer rejects linked targets.
 

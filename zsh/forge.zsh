@@ -21,7 +21,11 @@ if (( $+commands[zoxide] && ! $+functions[__zoxide_z] )); then
   eval "$(zoxide init zsh)"
 fi
 
-PROMPT='%F{cyan}%B%1~%b%f %F{green}$%f '
+if [[ $OSTYPE == linux* ]]; then
+  PROMPT='%F{red}%B%1~%b%f %F{green}$%f '
+else
+  PROMPT='%F{cyan}%B%1~%b%f %F{green}$%f '
+fi
 
 # Last word goes to this machine.
 if [[ -r "${ZDOTDIR:-$HOME}/.zshrc.local" ]]; then
