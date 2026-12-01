@@ -1,0 +1,25 @@
+name: Test olympus
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [macos-latest, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install shell for integration tests
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y zsh
+      - name: Test installer and zsh
+        run: python3 -B -m unittest discover -s tests -v
+      - name: Install native core profile in a temporary home
+        if: runner.os == 'Linux'
+        run: |
+          export HOME="$(mktemp -d)"
+          ./install.sh --dry-run
+          ./install.sh
+          ./install.sh
+          zsh -dfc 'source "$HOME/.zshrc" && [[ ${aliases[ll]} == "eza -lah --icons" && -n ${aliases[bcat]} ]]'
