@@ -22,7 +22,11 @@ if (( $+commands[zoxide] && ! $+functions[__zoxide_z] )); then
 fi
 
 if [[ $OSTYPE == linux* ]]; then
-  PROMPT='%F{red}%m%f %F{216}%B%1~%b%f %F{green}$%f '
+  if [[ $TERM == *ghostty* || ${COLORTERM:l} == (truecolor|24bit) ]]; then
+    PROMPT='%F{#ff3030}%m%f %B%F{#ffaf87}%1~%b%f %F{green}$%f '
+  else
+    PROMPT='%F{196}%m%f %B%F{216}%1~%b%f %F{green}$%f '
+  fi
 elif [[ $OSTYPE == darwin* ]]; then
   PROMPT='%F{183}%m%f %F{cyan}%B%1~%b%f %F{green}$%f '
 else

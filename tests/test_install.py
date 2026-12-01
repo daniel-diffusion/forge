@@ -114,7 +114,7 @@ class InstallTests(unittest.TestCase):
         if sys.platform == "darwin":
             expected_prompt = "%F{183}%m%f %F{cyan}%B%1~%b%f %F{green}$%f "
         else:
-            expected_prompt = "%F{red}%m%f %F{216}%B%1~%b%f %F{green}$%f "
+            expected_prompt = "%F{196}%m%f %B%F{216}%1~%b%f %F{green}$%f "
         for command in ("batcat", "bat"):
             self.stub(command, "exit 0")
             script = """
@@ -129,6 +129,19 @@ source "$ZDOTDIR/.zshrc"
             subprocess.run([zsh, "-dfc", script], check=True,
                            env={**self.env, "PATH": str(self.bin), "EXPECTED": command,
                                 "EXPECTED_PROMPT": expected_prompt})
+
+    def test_linux_rgb_prompt(self):
+        self.cli("--config-only")
+        script = """OSTYPE=linux-gnu
+source "$HOME/.zshrc"
+print -Pn -- "$PROMPT"
+"""
+        for term, colorterm in (("xterm-ghostty", ""), ("xterm-256color", "truecolor")):
+            with self.subTest(term=term):
+                rendered = subprocess.check_output([shutil.which("zsh"), "-dfc", script],
+                                                   env={**self.env, "TERM": term, "COLORTERM": colorterm})
+                self.assertIn(b"\x1b[38;2;255;48;48m", rendered)
+                self.assertIn(b"\x1b[38;2;255;175;135m", rendered)
 
     def test_minimal_shell(self):
         self.cli("--config-only")
